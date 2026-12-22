@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: indimeet-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://indimeet.vercel.app
+      - key: DB_SECRET_KEY
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

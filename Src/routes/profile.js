@@ -8,7 +8,8 @@ profileRouter.get("/profile/view", userAuth, async (req,res)=>{
 
 try {
 
-    const showwUser=req.user;  
+    const showwUser = req.user.toObject();
+    delete showwUser.password;
     res.send(showwUser);
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);
@@ -33,7 +34,7 @@ profileRouter.patch("/profile/edit", userAuth, async (req, res) => {
 
     res.json({
       message: `${loggedInUser.firstName}, your profile updated successfuly`,
-      data: loggedInUser,
+      data: (() => { const user = loggedInUser.toObject(); delete user.password; return user; })(),
     });
   } catch (err) {
     res.status(400).send("ERROR : " + err.message);

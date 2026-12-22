@@ -85,7 +85,8 @@ const userSchema= new mongoose.Schema({
 userSchema.methods.getJWT = async function () {
   const user = this;
 
-  const token = await jWT.sign({ _id: user._id }, "DEV@GRAM810", {
+  if (!process.env.JWT_SECRET) throw new Error("JWT_SECRET is not configured");
+  const token = jWT.sign({ _id: user._id }, process.env.JWT_SECRET, {
     expiresIn: "7d",
   });
 
